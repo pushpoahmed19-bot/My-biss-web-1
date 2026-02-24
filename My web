@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-Shirt Trends | Premium Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0f172a; color: white; scroll-behavior: smooth; }
+        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #f43f5e, #fb923c, #facc15); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .logo-img { width: 40px; height: 40px; border-radius: 50%; border: 2px solid #f43f5e; object-fit: cover; }
+        .product-card { transition: all 0.3s ease; }
+        .product-card:hover { transform: translateY(-8px); border-color: rgba(244, 63, 94, 0.3); }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="sticky top-0 z-50 glass px-6 py-4 flex justify-between items-center border-b border-white/5">
+        <div class="flex items-center gap-3">
+            <img src="minhaz.jpg" alt="Minhaz" class="logo-img">
+            <div class="text-xl font-extrabold tracking-tighter gradient-text">T-SHIRT TRENDS.</div>
+        </div>
+        <button onclick="accessAdmin()" class="bg-white/10 hover:bg-white/20 px-5 py-2 rounded-full text-sm font-semibold transition-all border border-white/10">
+            Owner Dashboard
+        </button>
+    </nav>
+
+    <div id="customer-view">
+        <header class="container mx-auto px-6 py-20 text-center animate__animated animate__fadeIn">
+            <h2 class="text-5xl md:text-7xl font-extrabold mb-6">Wear the <span class="gradient-text">Future.</span></h2>
+            <p class="text-gray-400 max-w-2xl mx-auto text-lg">
+                Premium quality organic cotton T-shirts by <span class="text-white font-semibold">Minhaz Ahmed</span>. 
+                Visit our Facebook page "T-Shirt Trends" for updates.
+            </p>
+        </header>
+
+        <main class="container mx-auto px-6 pb-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                <div class="product-card glass rounded-3xl overflow-hidden p-4 border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=800" class="rounded-2xl h-80 w-full object-cover mb-4">
+                    <h3 class="text-xl font-bold mb-2">Classic White Essential</h3>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-extrabold">$25.00</span>
+                        <button onclick="placeOrder('Classic White Essential')" class="bg-rose-600 hover:bg-rose-500 px-6 py-2 rounded-xl font-bold transition">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card glass rounded-3xl overflow-hidden p-4 border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800" class="rounded-2xl h-80 w-full object-cover mb-4">
+                    <h3 class="text-xl font-bold mb-2">Midnight Black Oversized</h3>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-extrabold">$32.00</span>
+                        <button onclick="placeOrder('Midnight Black Oversized')" class="bg-rose-600 hover:bg-rose-500 px-6 py-2 rounded-xl font-bold transition">Buy Now</button>
+                    </div>
+                </div>
+
+                <div class="product-card glass rounded-3xl overflow-hidden p-4 border border-white/5">
+                    <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800" class="rounded-2xl h-80 w-full object-cover mb-4">
+                    <h3 class="text-xl font-bold mb-2">Ocean Blue Graphic</h3>
+                    <div class="flex justify-between items-center mt-6">
+                        <span class="text-2xl font-extrabold">$28.00</span>
+                        <button onclick="placeOrder('Ocean Blue Graphic')" class="bg-rose-600 hover:bg-rose-500 px-6 py-2 rounded-xl font-bold transition">Buy Now</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="admin-dashboard" class="hidden container mx-auto px-6 py-12 animate__animated animate__fadeIn">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <div>
+                <h2 class="text-4xl font-extrabold gradient-text">Orders Dashboard</h2>
+                <p class="text-gray-400 mt-1">Hello Minhaz, eikhane sob order list dekte parben.</p>
+            </div>
+            <button onclick="logoutAdmin()" class="bg-white/10 hover:bg-red-500/20 px-6 py-2 rounded-full border border-white/10 transition text-sm">Close Dashboard</button>
+        </div>
+
+        <div class="glass rounded-3xl p-8 border border-white/10">
+            <div id="no-orders" class="text-center py-10 text-gray-500">Kono order akhono hoy ni.</div>
+            <table id="order-table" class="w-full text-left hidden">
+                <thead>
+                    <tr class="border-b border-white/10 text-gray-400 text-sm">
+                        <th class="py-4 px-2">Order ID</th>
+                        <th class="py-4 px-2">Product Name</th>
+                        <th class="py-4 px-2">Date & Time</th>
+                    </tr>
+                </thead>
+                <tbody id="order-rows" class="divide-y divide-white/5">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+
+    <footer class="glass border-t border-white/10 py-16 mt-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center gap-3 mb-6">
+                <img src="minhaz.jpg" alt="Minhaz" class="w-12 h-12 rounded-full border-2 border-rose-500">
+                <div class="text-left">
+                    <p class="font-bold text-white">Minhaz Ahmed</p>
+                    <p class="text-xs text-gray-500">Founder, T-Shirt Trends</p>
+                </div>
+            </div>
+            <p class="text-gray-400 max-w-md mx-auto mb-8">Premium quality apparel for those who believe in style and comfort.</p>
+            <div class="flex justify-center gap-8 mb-10">
+                <a href="https://www.facebook.com/profile.php?id=61587930627668" class="text-gray-400 hover:text-white transition">Facebook</a>
+                <a href="https://www.instagram.com/simple_glide_6t9?igsh=eHhrdTBiZHRtb3Jo" class="text-gray-400 hover:text-white transition">Instagram</a>
+                <a href="01921882896" class="text-gray-400 hover:text-white transition">WhatsApp</a>
+            </div>
+            <p class="text-xs text-gray-600 uppercase tracking-widest">&copy; 2026 T-Shirt Trends. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Memory-based order storage
+        let orders = [];
+
+        function placeOrder(product) {
+            const newOrder = {
+                id: Math.floor(1000 + Math.random() * 9000),
+                name: product,
+                time: new Date().toLocaleString()
+            };
+            orders.push(newOrder);
+            alert("Order Successful: " + product + "\nMinhaz Ahmed er dashboard-e order-ti chole geche.");
+        }
+
+        function accessAdmin() {
+            const pass = prompt("Enter Owner Password:");
+            if (pass === "@120120@") {
+                document.getElementById('customer-view').classList.add('hidden');
+                document.getElementById('admin-dashboard').classList.remove('hidden');
+                updateOrderTable();
+            } else {
+                alert("Wrong Password! Access Denied.");
+            }
+        }
+
+        function updateOrderTable() {
+            const table = document.getElementById('order-table');
+            const rows = document.getElementById('order-rows');
+            const emptyMsg = document.getElementById('no-orders');
+
+            if (orders.length > 0) {
+                emptyMsg.classList.add('hidden');
+                table.classList.remove('hidden');
+                rows.innerHTML = orders.map(o => `
+                    <tr>
+                        <td class="py-4 px-2 text-rose-400 font-mono text-sm">#${o.id}</td>
+                        <td class="py-4 px-2 font-semibold">${o.name}</td>
+                        <td class="py-4 px-2 text-gray-400 text-sm">${o.time}</td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        function logoutAdmin() {
+            document.getElementById('admin-dashboard').classList.add('hidden');
+            document.getElementById('customer-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
